@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Clone - Auto Width Columns</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@3.9.4/dist/full.css" rel="stylesheet" type="text/css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A90E2',
+                        secondary: '#6a11cb',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen p-2 md:p-4">
+    <div class="max-w-7xl mx-auto overflow-x-hidden">
+        <!-- Responsive Grid Layout with Auto Widths -->
+        <main class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4">
+            
+            <!-- First Column - Sidebar (Auto width) -->
+            <div class="md:col-span-1 flex flex-col justify-between bg-base-200 p-2 rounded-lg md:h-screen">
+                <!-- Mobile Dropdown (Visible only on mobile) -->
+                <div class="md:hidden flex justify-between items-center w-full mb-4">
+                    <div class="dropdown dropdown-bottom">
+                        <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </div>
+                        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-10 w-52 p-2 shadow">
+                            <li class="menu-title">
+                                <span>Menu</span>
+                            </li>
+                            <li><a class="flex items-center gap-3"><i class="fa-solid fa-comment-dots text-green-600"></i> Chats</a></li>
+                            <li><a class="flex items-center gap-3"><i class="fa-solid fa-database text-green-600"></i> Storage</a></li>
+                            <li><a class="flex items-center gap-3"><i class="fa-solid fa-envelope text-green-600"></i> Messages</a></li>
+                            <li><a class="flex items-center gap-3"><i class="fa-solid fa-user-group text-green-600"></i> People</a></li>
+                            <li class="menu-title mt-4">
+                                <span>Account</span>
+                            </li>
+                            <li><a class="flex items-center gap-3"><i class="fa-solid fa-gear text-red-600"></i> Settings</a></li>
+                            <li><a class="flex items-center gap-3"><i class="fa-solid fa-user text-green-600"></i> Profile</a></li>
+                            <li><a class="flex items-center gap-3"><i class="fa-solid fa-right-from-bracket text-red-500"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- WhatsApp logo on mobile -->
+                    <a class="text-xl text-green-600 font-bold">WhatsApp</a>
+                    
+                    <!-- Empty div for spacing -->
+                    <div class="w-10"></div>
+                </div>
+                
+                <!-- Desktop Icons (Hidden on mobile, visible on desktop) -->
+                <div class="hidden md:flex flex-col items-center space-y-6">
+                    <!-- Top Section: 4 Vertical Icons -->
+                    <ul class="flex flex-col items-center space-y-6">
+                        <!-- Chat -->
+                        <li>
+                            <a class="flex flex-col items-center gap-1 cursor-pointer hover:bg-green-100 p-2 rounded-lg transition-colors">
+                                <i class="fa-solid fa-comment-dots text-2xl text-green-600"></i>
+                            </a>
+                        </li>
+
+                        <!-- Storage -->
+                        <li>
+                            <a class="flex flex-col items-center gap-1 cursor-pointer hover:bg-green-100 p-2 rounded-lg transition-colors">
+                                <i class="fa-solid fa-database text-2xl text-green-600"></i>
+                            </a>
+                        </li>
+
+                        <!-- Message -->
+                        <li>
+                            <a class="flex flex-col items-center gap-1 cursor-pointer hover:bg-green-100 p-2 rounded-lg transition-colors">
+                                <i class="fa-solid fa-envelope text-2xl text-green-600"></i>
+                            </a>
+                        </li>
+
+                        <!-- People -->
+                        <li>
+                            <a class="flex flex-col items-center gap-1 cursor-pointer hover:bg-green-100 p-2 rounded-lg transition-colors">
+                                <i class="fa-solid fa-user-group text-2xl text-green-600"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Bottom Section: Settings + Profile (Hidden on mobile, visible on desktop) -->
+                <div class="hidden md:flex flex-col items-center space-y-6">
+                    <!-- Settings -->
+                    <div class="flex flex-col items-center gap-1 text-red-600 cursor-pointer hover:bg-red-100 p-2 rounded-lg transition-colors">
+                        <i class="fa-solid fa-gear text-2xl"></i>
+                    </div>
+
+                    <!-- Profile Dropdown -->
+                    <div class="dropdown dropdown-top flex flex-col items-center">
+                        <div tabindex="0" class="w-10 h-10 rounded-full overflow-hidden cursor-pointer flex items-center justify-center hover:bg-green-100 p-2 transition-colors">
+                            <i class="fa-solid fa-user text-2xl text-green-600"></i>
+                        </div>
+
+                        <ul tabindex="-1" class="menu menu-sm dropdown-content bg-base-100 rounded-box mt-2 w-52 p-2 shadow">
+                            <li>
+                                <a class="justify-between flex items-center gap-2">
+                                    <i class="fa-solid fa-user text-green-600"></i>
+                                    Profile
+                                    <span class="badge">New</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="flex items-center gap-2">
+                                    <i class="fa-solid fa-right-from-bracket text-red-500"></i>
+                                    Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Column - Chat List (Auto width) -->
+            <div class="md:col-span-4 bg-white rounded-lg p-4 shadow-sm">
+                <!-- Navbar - Hidden on mobile since we have it in the sidebar -->
+                <div class="navbar bg-base-100 shadow-sm hidden md:flex">
+                    <div class="flex-1">
+                        <a class="btn btn-ghost text-2xl text-green-600 font-bold">WhatsApp</a>
+                    </div>
+                    <ul class="list-none">
+                        <li>
+                            <a class="flex flex-col items-center gap-1">
+                                <i class="fa-solid fa-comment-dots text-2xl text-gray-600"></i>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Vertical 3 Dot Icon -->
+                    <button class="btn btn-ghost btn-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5a1 1 0 110-2 1 1 0 010 2zM12 13a1 1 0 110-2 1 1 0 010 2zM12 21a1 1 0 110-2 1 1 0 010 2z" />
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Search -->
+                <label class="input input-bordered flex items-center gap-2 rounded-full mt-2 md:mt-4">
+                    <svg class="h-4 w-4 opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </g>
+                    </svg>
+                    <input type="search" required placeholder="Search" class="grow" />
+                </label>
+
+                <!-- Buttons -->
+                <div class="mt-4 flex overflow-x-auto space-x-2 pb-2">
+                    <button class="btn btn-neutral btn-sm rounded-full whitespace-nowrap">All</button>
+                    <button class="btn btn-primary btn-sm rounded-full whitespace-nowrap">Unread</button>
+                    <button class="btn btn-secondary btn-sm rounded-full whitespace-nowrap">Favorites</button>
+                    <button class="btn btn-accent btn-sm rounded-full whitespace-nowrap">Groups</button>
+                </div>
+
+                <!-- Archive -->
+                <div class="flex items-center space-x-4 mt-4 p-2 hover:bg-gray-100 rounded-lg cursor-pointer">
+                    <img src="https://cdn-icons-png.flaticon.com/128/8138/8138776.png" alt="Archive Icon" class="w-6 h-6">
+                    <span class="font-medium text-gray-800">Archive</span>
+                </div>
+
+                <!-- Chat List -->
+                <ul class="mt-4 space-y-2 max-h-[calc(100vh-280px)] overflow-y-auto">
+                    <li class="flex items-center space-x-3 p-3 hover:bg-gray-100 rounded-lg cursor-pointer">
+                        <div class="avatar">
+                            <div class="w-10 h-10 rounded-full">
+                                <img src="https://img.daisyui.com/images/profile/demo/1@94.webp" />
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-sm truncate">Dio Lupa</div>
+                            <div class="text-xs text-gray-500 truncate">Remaining Reason</div>
+                        </div>
+                        <div class="text-xs text-gray-400">12:30</div>
+                    </li>
+                    
+                    <li class="flex items-center space-x-3 p-3 hover:bg-gray-100 rounded-lg cursor-pointer">
+                        <div class="avatar">
+                            <div class="w-10 h-10 rounded-full">
+                                <img src="https://img.daisyui.com/images/profile/demo/4@94.webp" />
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-sm truncate">Ellie Beilish</div>
+                            <div class="text-xs text-gray-500 truncate">Bears of a fever</div>
+                        </div>
+                        <div class="text-xs text-gray-400">11:45</div>
+                    </li>
+                    
+                    <li class="flex items-center space-x-3 p-3 hover:bg-gray-100 rounded-lg cursor-pointer">
+                        <div class="avatar">
+                            <div class="w-10 h-10 rounded-full">
+                                <img src="https://img.daisyui.com/images/profile/demo/3@94.webp" />
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-sm truncate">Sabrino Gardener</div>
+                            <div class="text-xs text-gray-500 truncate">Cappuccino</div>
+                        </div>
+                        <div class="text-xs text-gray-400">10:20</div>
+                    </li>
+                    
+                    <!-- Additional chat items -->
+                    <li class="flex items-center space-x-3 p-3 hover:bg-gray-100 rounded-lg cursor-pointer">
+                        <div class="avatar">
+                            <div class="w-10 h-10 rounded-full">
+                                <img src="https://img.daisyui.com/images/profile/demo/4@94.webp" />
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-sm truncate">John Doe</div>
+                            <div class="text-xs text-gray-500 truncate">Meeting tomorrow</div>
+                        </div>
+                        <div class="text-xs text-gray-400">09:15</div>
+                    </li>
+                    
+                    <li class="flex items-center space-x-3 p-3 hover:bg-gray-100 rounded-lg cursor-pointer">
+                        <div class="avatar">
+                            <div class="w-10 h-10 rounded-full">
+                                <img src="https://img.daisyui.com/images/profile/demo/1@94.webp" />
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-sm truncate">Jane Smith</div>
+                            <div class="text-xs text-gray-500 truncate">Lunch plans?</div>
+                        </div>
+                        <div class="text-xs text-gray-400">Yesterday</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Third Column - Chat Area (Auto width) -->
+            <div class="md:col-span-7 bg-base-200 rounded-lg flex flex-col min-h-[500px]">
+                <!-- Navbar Section -->
+                <div class="navbar bg-base-100 shadow-sm rounded-t-lg">
+                    <!-- Left Side: Image + Name -->
+                    <div class="navbar-start">
+                        <div class="flex items-center space-x-3">
+                            <!-- Profile Image -->
+                            <div class="avatar">
+                                <div class="w-10 h-10 rounded-full">
+                                    <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
+                                </div>
+                            </div>
+
+                            <!-- Name beside image -->
+                            <span class="font-semibold text-gray-800">Md Al-Amin</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Icons -->
+                    <div class="navbar-end space-x-1">
+                        <!-- Search Button -->
+                        <button class="btn btn-ghost btn-circle btn-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </button>
+
+                        <!-- Video Call Icon -->
+                        <button class="btn btn-ghost btn-circle btn-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 7h6a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2z" />
+                            </svg>
+                        </button>
+
+                        <!-- Vertical 3 Dot Icon -->
+                        <button class="btn btn-ghost btn-circle btn-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5a1 1 0 110-2 1 1 0 010 2zM12 13a1 1 0 110-2 1 1 0 010 2zM12 21a1 1 0 110-2 1 1 0 010 2z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Display Section -->
+                <div class="flex-1 p-4 space-y-4 overflow-y-auto">
+                    <div class="chat chat-start">
+                        <div class="chat-header">
+                            Obi-Wan Kenobi
+                            <time class="text-xs opacity-50 ml-2">12:45</time>
+                        </div>
+                        <div class="chat-bubble">You were the Chosen One!</div>
+                        <div class="chat-footer opacity-50">Delivered</div>
+                    </div>
+                    
+                    <div class="chat chat-end">
+                        <div class="chat-header">
+                            Anakin
+                            <time class="text-xs opacity-50 ml-2">12:46</time>
+                        </div>
+                        <div class="chat-bubble">I hate you!</div>
+                        <div class="chat-footer opacity-50">Seen at 12:46</div>
+                    </div>
+                    
+                    <div class="chat chat-start">
+                        <div class="chat-header">
+                            Obi-Wan Kenobi
+                            <time class="text-xs opacity-50 ml-2">12:47</time>
+                        </div>
+                        <div class="chat-bubble">You were my brother, Anakin!</div>
+                        <div class="chat-footer opacity-50">Delivered</div>
+                    </div>
+                </div>
+
+                <!-- Message Input Section -->
+                <div class="p-4 bg-white rounded-b-lg">
+                    <div class="relative flex items-center bg-gray-100 rounded-xl p-2 transition-all duration-200">
+                        <!-- Left side icons -->
+                        <div class="flex items-center space-x-1 mr-2">
+                            <button class="p-2 text-gray-500 hover:text-green-500 rounded-full hover:bg-green-50 transition-colors duration-200" title="Add">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            
+                            <button class="p-2 text-gray-500 hover:text-yellow-500 rounded-full hover:bg-yellow-50 transition-colors duration-200" title="Emoji">
+                                <i class="far fa-smile"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Message Input Field -->
+                        <input 
+                            type="text" 
+                            required 
+                            placeholder="Type a message..." 
+                            class="flex-1 py-3 px-2 bg-transparent placeholder-gray-500 outline-none"
+                        />
+                        
+                        <!-- Right side icons -->
+                        <div class="flex items-center space-x-1 ml-2">
+                            <button class="p-2 text-gray-500 hover:text-red-500 rounded-full hover:bg-red-50 transition-colors duration-200" title="Voice Search">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            
+                            <button class="p-2 text-gray-500 hover:text-blue-500 rounded-full hover:bg-blue-50 transition-colors duration-200" title="Send">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
